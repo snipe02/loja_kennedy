@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Munição & Estativa - Loja Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="tess.css">
+</head>
+<body class="min-h-screen prevent-zoom">
+    <!-- Partículas animadas no fundo -->
+    <div class="particles-container" id="particlesContainer"></div>
+    
+    <!-- Modal para imagem ampliada -->
+    <div class="image-modal" id="imageModal">
+        <div class="modal-content">
+            <img src="" alt="Imagem ampliada" class="modal-image" id="modalImage">
+            <button class="close-modal" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header class="hero-section text-white py-6 md:py-8 px-4 shadow-2xl">
+        <div class="container mx-auto text-center">
+            <h1 class="hero-title text-2xl md:text-4xl font-extrabold mb-2 tracking-tight typewriter">Munições Estativa</h1>
+            <p class="hero-subtitle text-base md:text-lg mb-1 text-blue-200">slugs formas 219.3 / 217.0 / 218.5 / 216.5</p>
+            <p class="hero-subtitle text-base md:text-lg mb-6 text-blue-200">slug para carabinas 5.5mm</p>
+            
+            <div class="hero-buttons flex flex-col md:flex-row justify-center gap-3 md:gap-4 mt-6">
+                <button class="store-btn py-3 md:py-4 px-6 md:px-8 border-2 border-blue-500 bg-blue-500 text-white rounded-full font-bold transition-all duration-300 text-base md:text-lg btn-pulse shadow-lg" data-store="municao">
+                    <i class="fas fa-bullseye mr-2"></i>Munição SLUG
+                </button>
+                <button class="store-btn py-3 md:py-4 px-6 md:px-8 border-2 border-blue-500 bg-transparent text-white rounded-full font-bold transition-all duration-300 text-base md:text-lg hover:bg-blue-500 shadow-lg" data-store="estativa">
+                    <i class="fas fa-camera mr-2"></i>Estativa
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Conteúdo Principal -->
+    <main class="container mx-auto px-4 md:px-6 py-8 md:py-12">
+        <div class="products-grid" id="productsGrid">
+            <!-- Produtos serão inseridos via JavaScript -->
+        </div>
+    </main>
+
+    <!-- Footer com Informações de Contato -->
+    <footer class="bg-gradient-to-br from-gray-800 to-gray-900 text-white py-8 md:py-12 px-4 mt-8 md:mt-16">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-12 mb-6 md:mb-8">
+                <div class="footer-item flex items-center gap-3">
+                    <i class="fas fa-phone text-blue-500 text-lg"></i>
+                    <span class="text-base md:text-lg text-gray-300">(55) 8681902185</span>
+                </div>
+                <div class="footer-item flex items-center gap-3">
+                    <i class="fas fa-envelope text-blue-500 text-lg"></i>
+                    <span class="text-base md:text-lg text-gray-300">kennedysantos7010@gmail.com</span>
+                </div>
+                <div class="footer-item flex items-center gap-3">
+                    <i class="fas fa-map-marker-alt text-blue-500 text-lg"></i>
+                    <span class="text-base md:text-lg text-gray-300">Nazaria - PI</span>
+                </div>
+                <div class="footer-item flex items-center gap-3">
+                    <i class="fas fa-shipping-fast text-blue-500 text-lg"></i>
+                    <span class="text-base md:text-lg text-gray-300">enviamos para todo Brasil</span>
+                </div>
+            </div>
+            <div class="text-center">
+                <a href="https://www.instagram.com/metalurgica_aguia/" target="_blank" class="inline-flex items-center gap-3 py-3 px-6 md:py-3 md:px-8 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-full font-bold transition-all duration-300 hover:shadow-xl hover:-translate-y-1 text-base md:text-lg btn-pulse">
+                    <i class="fab fa-instagram text-xl"></i>
+                    Siga no Instagram
+                </a>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Carrinho Flutuante -->
+    <div class="floating-cart fixed z-40 bottom-6 right-6 md:bottom-8 md:right-8">
+        <div class="cart-icon bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center cursor-pointer shadow-2xl transition-all duration-300 w-14 h-14 md:w-16 md:h-16" id="cartIcon">
+            <i class="fas fa-shopping-cart text-white text-xl md:text-2xl"></i>
+            <div class="cart-badge bg-red-500 text-white rounded-full flex items-center justify-center font-bold border-2 border-white absolute -top-1 -right-1 w-5 h-5 md:w-6 md:h-6 text-xs" id="cartBadge" style="display: none;">0</div>
+        </div>
+    </div>
+    
+    <!-- Painel do Carrinho -->
+    <div class="cart-overlay fixed inset-0 bg-black bg-opacity-50 z-40 opacity-0 invisible transition-all duration-300" id="cartOverlay"></div>
+    <div class="cart-panel fixed top-0 right-0 w-full max-w-md h-full bg-white z-50 transform translate-x-full flex flex-col shadow-2xl" id="cartPanel">
+        <div class="cart-header">
+            <h3 class="text-xl md:text-2xl font-bold flex items-center gap-2">
+                <i class="fas fa-shopping-cart"></i>
+                Seu Carrinho
+            </h3>
+            <button class="close-cart bg-transparent border-none text-2xl text-white cursor-pointer w-10 h-10 flex items-center justify-center hover:bg-gray-700 rounded-full transition-colors" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-content" id="cartContent">
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart text-4xl mb-4 text-gray-300"></i>
+                    <p class="text-lg">Seu carrinho está vazio</p>
+                </div>
+            </div>
+            <div class="cart-total hidden" id="cartTotal">
+                Total: R$ <span id="totalAmount">0,00</span>
+            </div>
+            <button class="send-whatsapp w-full py-4 md:py-4 bg-gradient-to-r from-green-500 to-green-600 text-white border-none rounded-lg text-base md:text-lg font-bold cursor-pointer transition-all duration-300 flex items-center justify-center gap-3 mt-4 hidden hover:shadow-lg hover:-translate-y-1 btn-pulse" id="sendWhatsapp">
+                <i class="fab fa-whatsapp text-xl md:text-2xl"></i>
+                Finalizar Pedido via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Notificação -->
+    <div class="notification fixed bottom-20 left-1/2 transform -translate-x-1/2 bg-green-500 text-white py-3 md:py-4 px-5 md:px-7 rounded-lg font-bold z-50 shadow-xl hidden text-base md:text-lg" id="storeNotification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
